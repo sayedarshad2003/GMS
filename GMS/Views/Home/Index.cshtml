@@ -1,0 +1,109 @@
+@model GitManager.Mvc.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="space-y-6 max-w-6xl mx-auto">
+    <!-- Header Summary -->
+    <div class="flex items-center justify-between pb-4 border-b border-neutral-800">
+        <div>
+            <h1 class="text-xl font-bold tracking-tight text-white">Repository Dashboard</h1>
+            <p class="text-xs text-neutral-400 mt-1">Status for @Model.Repository?.Name (@Model.Repository?.Path)</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <a asp-controller="Changes" asp-action="Index" class="px-3 py-1.5 bg-neutral-800 hover:bg-neutral-750 text-neutral-200 border border-neutral-700/60 rounded-lg text-xs font-medium">
+                View Changes (@Model.Repository?.ChangedFilesCount)
+            </a>
+            <a asp-controller="GitHub" asp-action="Index" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-xs font-medium">
+                GitHub Sync
+            </a>
+        </div>
+    </div>
+
+    <!-- 4 Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-4">
+            <span class="text-neutral-400 text-xs">Current Branch</span>
+            <div class="text-lg font-bold font-mono text-white mt-1">@Model.Repository?.CurrentBranch</div>
+            <a asp-controller="Branches" asp-action="Index" class="text-[11px] text-sky-400 hover:underline mt-2 block">Switch branches →</a>
+        </div>
+
+        <div class="card p-4">
+            <span class="text-neutral-400 text-xs">Local Changes</span>
+            <div class="text-2xl font-bold font-mono text-white mt-1">@Model.Repository?.ChangedFilesCount</div>
+            <span class="text-[11px] text-neutral-500 mt-1 block">@(Model.Repository?.IsClean == true ? "Working tree clean" : $"{Model.Repository?.StagedFilesCount} files staged")</span>
+        </div>
+
+        <div class="card p-4">
+            <span class="text-neutral-400 text-xs">Commits Ahead</span>
+            <div class="text-2xl font-bold font-mono text-sky-400 mt-1">@Model.Repository?.Ahead</div>
+            <span class="text-[11px] text-neutral-500 mt-1 block">Ready to push to remote</span>
+        </div>
+
+        <div class="card p-4">
+            <span class="text-neutral-400 text-xs">Commits Behind</span>
+            <div class="text-2xl font-bold font-mono text-amber-400 mt-1">@Model.Repository?.Behind</div>
+            <span class="text-[11px] text-neutral-500 mt-1 block">Remote commits to pull</span>
+        </div>
+    </div>
+
+    <!-- Latest Commit & Feed -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-1 card p-5 space-y-3">
+            <h3 class="text-xs font-semibold text-neutral-300 uppercase tracking-wider">Repository Details</h3>
+            <div class="text-xs space-y-2">
+                <div>
+                    <span class="text-neutral-500 block">Path</span>
+                    <span class="font-mono text-neutral-300 break-all text-[11px]">@Model.Repository?.Path</span>
+                </div>
+                <div>
+                    <span class="text-neutral-500 block">Status</span>
+                    <span class="text-emerald-400 font-medium">@(Model.Repository?.IsClean == true ? "✓ Clean" : "● Uncommitted Changes")</span>
+                </div>
+                <div>
+                    <span class="text-neutral-500 block">Remotes</span>
+                    @if (Model.Repository?.Remotes.Any() == true)
+                    {
+                        foreach (var r in Model.Repository.Remotes)
+                        {
+                            <span class="font-mono text-[11px] text-sky-400 block truncate">@r.Name: @r.Url</span>
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-neutral-500 italic">No remotes configured</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 card p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+                <h3 class="text-xs font-semibold text-neutral-300 uppercase tracking-wider">Recent Commits</h3>
+                <a asp-controller="Commits" asp-action="Index" class="text-xs text-sky-400 hover:underline">View All Commits →</a>
+            </div>
+
+            <div class="divide-y divide-neutral-800/60">
+                @if (Model.RecentCommits.Any())
+                {
+                    foreach (var c in Model.RecentCommits)
+                    {
+                        <div class="py-2.5 flex items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium text-neutral-200 truncate">@c.Message</p>
+                                <span class="text-[11px] font-mono text-neutral-500">@c.ShortHash · @c.Author · @c.RelativeDate</span>
+                            </div>
+                            <a asp-controller="Commits" asp-action="Index" asp-route-hash="@c.Hash" class="text-xs text-neutral-400 hover:text-white px-2 py-1 bg-neutral-800 rounded">
+                                Diff
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-xs text-neutral-500 py-4 text-center">No commits found.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

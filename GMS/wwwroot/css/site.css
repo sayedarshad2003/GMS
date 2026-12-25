@@ -1,0 +1,130 @@
+/* GitStudio .NET 9 MVC Stylesheet */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #0a0a0a;
+    color: #f5f5f5;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.card {
+    background-color: #141414;
+    border: 1px solid #262626;
+    border-radius: 12px;
+}
+
+.input-text {
+    width: 100%;
+    padding: 8px 12px;
+    background-color: #0a0a0a;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    color: #f5f5f5;
+    outline: none;
+    font-size: 13px;
+    transition: border-color 0.15s ease;
+}
+
+.input-text:focus {
+    border-color: #0284c7;
+}
+
+.btn-primary {
+    padding: 8px 16px;
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0369a1;
+}
+
+.btn-secondary {
+    padding: 8px 16px;
+    background-color: #262626;
+    color: #e5e5e5;
+    border: 1px solid #404040;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #333333;
+}
+
+.btn-success {
+    padding: 8px 16px;
+    background-color: #059669;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-success:hover {
+    background-color: #047857;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #a3a3a3;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+    background-color: #1e1e1e;
+}
+
+.nav-item.active {
+    background-color: #262626;
+    color: #ffffff;
+    font-weight: 600;
+    border: 1px solid #404040;
+}
+
+.badge-amber {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.diff-viewer {
+    background-color: #0a0a0a;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    padding: 12px;
+    color: #d4d4d4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    max-height: 500px;
+}

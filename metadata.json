@@ -1,0 +1,6 @@
+{
+  "name": "GitStudio - Git Repository Management Dashboard",
+  "description": "Professional developer-tool dashboard for inspecting branches, commits, file diffs, staging, and executing safe Git operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,62 @@
+@model GitManager.Mvc.ViewModels.BaseViewModel
+@{
+    ViewData["Title"] = "Repository Setup";
+}
+
+<div class="max-w-3xl mx-auto space-y-6">
+    <div class="pb-4 border-b border-neutral-800">
+        <h1 class="text-xl font-bold tracking-tight text-white">Repository Configuration</h1>
+        <p class="text-xs text-neutral-400 mt-1">Connect an existing repository, initialize a new worktree, or manage remotes.</p>
+    </div>
+
+    <!-- Connect Form -->
+    <div class="card p-6 space-y-4">
+        <h2 class="text-sm font-semibold text-white">Connect Local Git Repository</h2>
+        <form asp-controller="Repository" asp-action="Connect" method="post" class="space-y-4">
+            @Html.AntiForgeryToken()
+            <div>
+                <label class="block text-xs font-medium text-neutral-300 mb-1.5">Repository Directory Path</label>
+                <input type="text" name="path" value="@Model.Repository?.Path" placeholder="C:\Projects\MyRepo or /workspace" required class="input-text font-mono" />
+            </div>
+            <button type="submit" class="btn-primary">Connect Repository</button>
+        </form>
+    </div>
+
+    <!-- Init Form -->
+    <div class="card p-6 space-y-4">
+        <h2 class="text-sm font-semibold text-white">Initialize New Git Repository</h2>
+        <form asp-controller="Repository" asp-action="Init" method="post" class="space-y-4">
+            @Html.AntiForgeryToken()
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Target Path</label>
+                    <input type="text" name="path" placeholder="Path to initialize" required class="input-text font-mono" />
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Initial Branch</label>
+                    <input type="text" name="branch" value="main" class="input-text font-mono" />
+                </div>
+            </div>
+            <button type="submit" class="btn-secondary">Initialize Repository (git init)</button>
+        </form>
+    </div>
+
+    <!-- Remotes Config -->
+    <div class="card p-6 space-y-4">
+        <h2 class="text-sm font-semibold text-white">Configure Remote Origin</h2>
+        <form asp-controller="Repository" asp-action="AddRemote" method="post" class="space-y-4">
+            @Html.AntiForgeryToken()
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Remote Name</label>
+                    <input type="text" name="name" value="origin" class="input-text font-mono" />
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Remote URL (GitHub, GitLab, etc.)</label>
+                    <input type="text" name="url" placeholder="https://github.com/owner/repo.git" required class="input-text font-mono" />
+                </div>
+            </div>
+            <button type="submit" class="btn-secondary">Save Remote URL</button>
+        </form>
+    </div>
+</div>

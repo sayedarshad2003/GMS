@@ -1,0 +1,142 @@
+@model GitManager.Mvc.ViewModels.BaseViewModel
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitStudio — .NET 9 Git & GitHub Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="bg-neutral-950 text-neutral-100 flex flex-col h-screen overflow-hidden font-sans">
+    <!-- Top Header -->
+    <header class="h-14 border-b border-neutral-800 bg-neutral-900/90 px-4 flex items-center justify-between gap-4 shrink-0 select-none">
+        <div class="flex items-center gap-3 min-w-0">
+            <a href="/" class="flex items-center gap-2 text-white font-bold tracking-tight text-sm">
+                <span class="w-6 h-6 rounded bg-sky-500/20 text-sky-400 flex items-center justify-center font-mono">⑂</span>
+                <span>GitStudio</span>
+                <span class="text-[10px] bg-neutral-800 text-sky-400 px-1.5 py-0.5 rounded font-mono">.NET 9 MVC</span>
+            </a>
+            @if (Model?.Repository != null && Model.Repository.IsGitRepo)
+            {
+                <span class="text-neutral-600">/</span>
+                <span class="font-mono text-xs text-neutral-300 truncate max-w-xs">@Model.Repository.Name</span>
+                <span class="px-2 py-0.5 rounded bg-neutral-800 text-sky-400 font-mono text-xs border border-neutral-700/60">
+                    ⑂ @Model.Repository.CurrentBranch
+                </span>
+            }
+        </div>
+
+        <div class="flex items-center gap-3">
+            @if (Model?.GitHub != null && Model.GitHub.HasToken)
+            {
+                <a asp-controller="GitHub" asp-action="Index" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-800/80 border border-neutral-700/60 text-xs text-neutral-200 hover:text-white transition-colors" title="GitHub Connected">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>@@@Model.GitHub.Username</span>
+                </a>
+            }
+            else
+            {
+                <a asp-controller="GitHub" asp-action="Index" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-800 text-xs text-neutral-400 hover:text-white transition-colors">
+                    <span>Connect GitHub</span>
+                </a>
+            }
+
+            @if (Model?.Repository != null && Model.Repository.IsGitRepo)
+            {
+                <form asp-controller="Home" asp-action="Fetch" method="post" class="inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="px-2.5 py-1 text-xs font-medium text-neutral-300 hover:text-white bg-neutral-800 border border-neutral-700 rounded-md">
+                        Fetch
+                    </button>
+                </form>
+
+                <form asp-controller="Home" asp-action="Pull" method="post" class="inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="px-3 py-1 text-xs font-medium text-amber-300 bg-amber-950/60 hover:bg-amber-900 border border-amber-700/60 rounded-md">
+                        Pull
+                    </button>
+                </form>
+
+                <form asp-controller="Home" asp-action="Push" method="post" class="inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="px-3 py-1 text-xs font-medium text-white bg-sky-600 hover:bg-sky-500 rounded-md shadow-xs">
+                        Push
+                    </button>
+                </form>
+            }
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-60 border-r border-neutral-800 bg-neutral-900/60 flex flex-col shrink-0 select-none">
+            <nav class="p-3 space-y-1 flex-1 overflow-y-auto">
+                <a asp-controller="Home" asp-action="Index" class="nav-item @(Model?.ActivePage == "Home" ? "active" : "")">
+                    <span>Dashboard</span>
+                </a>
+                <a asp-controller="Repository" asp-action="Index" class="nav-item @(Model?.ActivePage == "Repository" ? "active" : "")">
+                    <span>Repository</span>
+                </a>
+                <a asp-controller="Branches" asp-action="Index" class="nav-item @(Model?.ActivePage == "Branches" ? "active" : "")">
+                    <span>Branches</span>
+                </a>
+                <a asp-controller="Commits" asp-action="Index" class="nav-item @(Model?.ActivePage == "Commits" ? "active" : "")">
+                    <span>Commits</span>
+                </a>
+                <a asp-controller="Changes" asp-action="Index" class="nav-item @(Model?.ActivePage == "Changes" ? "active" : "")">
+                    <span>Changes</span>
+                    @if (Model?.Repository != null && Model.Repository.ChangedFilesCount > 0)
+                    {
+                        <span class="badge-amber">@Model.Repository.ChangedFilesCount</span>
+                    }
+                </a>
+                <a asp-controller="GitHub" asp-action="Index" class="nav-item @(Model?.ActivePage == "GitHub" ? "active" : "")">
+                    <span>GitHub Sync</span>
+                    @if (Model?.GitHub?.HasToken == true)
+                    {
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    }
+                </a>
+                <a asp-controller="Settings" asp-action="Index" class="nav-item @(Model?.ActivePage == "Settings" ? "active" : "")">
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="p-3 border-t border-neutral-800 text-xs text-neutral-400">
+                <div class="p-2 rounded bg-neutral-900 border border-neutral-800">
+                    <span class="block text-[11px] text-neutral-500">Repository Root</span>
+                    <span class="block font-mono text-[11px] text-neutral-300 truncate">@(Model?.Repository?.Path ?? "Not connected")</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto bg-neutral-950 p-6">
+            @if (!string.IsNullOrEmpty(Model?.SuccessMessage))
+            {
+                <div class="mb-4 p-3.5 rounded-lg bg-emerald-950/60 border border-emerald-800/80 text-emerald-200 text-xs flex items-center justify-between">
+                    <span>✓ @Model.SuccessMessage</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-neutral-400 hover:text-white">✕</button>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(Model?.ErrorMessage))
+            {
+                <div class="mb-4 p-3.5 rounded-lg bg-rose-950/60 border border-rose-800/80 text-rose-200 text-xs flex items-center justify-between">
+                    <span>✕ @Model.ErrorMessage</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-neutral-400 hover:text-white">✕</button>
+                </div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

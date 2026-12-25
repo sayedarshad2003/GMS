@@ -1,0 +1,51 @@
+@model GitManager.Mvc.ViewModels.SettingsViewModel
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="space-y-6 max-w-3xl mx-auto">
+    <div class="pb-4 border-b border-neutral-800">
+        <h1 class="text-xl font-bold tracking-tight text-white">Repository Settings & Safety</h1>
+        <p class="text-xs text-neutral-400 mt-1">Configure Git author identity and safety guardrails.</p>
+    </div>
+
+    <form asp-action="Save" method="post" class="space-y-6">
+        @Html.AntiForgeryToken()
+        <div class="card p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white">Git Commit Identity</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1">user.name</label>
+                    <input type="text" name="UserName" value="@Model.Settings.UserName" class="input-text font-mono text-xs" />
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1">user.email</label>
+                    <input type="email" name="UserEmail" value="@Model.Settings.UserEmail" class="input-text font-mono text-xs" />
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-5 space-y-4">
+            <h2 class="text-sm font-semibold text-white">Safety Guardrails</h2>
+            <div class="space-y-3 text-xs">
+                <label class="flex items-center justify-between p-3 rounded-lg bg-neutral-900 border border-neutral-800 cursor-pointer">
+                    <div>
+                        <span class="font-medium text-neutral-200 block">Allow Push to Remote</span>
+                        <span class="text-[11px] text-neutral-500">Enable or disable git push</span>
+                    </div>
+                    <input type="checkbox" name="AllowPush" value="true" @(Model.Settings.AllowPush ? "checked" : "") class="rounded bg-neutral-800 border-neutral-700" />
+                </label>
+
+                <label class="flex items-center justify-between p-3 rounded-lg bg-neutral-900 border border-neutral-800 cursor-pointer">
+                    <div>
+                        <span class="font-medium text-neutral-200 block">Allow Branch Deletion</span>
+                        <span class="text-[11px] text-neutral-500">Allow removing local branches</span>
+                    </div>
+                    <input type="checkbox" name="AllowBranchDelete" value="true" @(Model.Settings.AllowBranchDelete ? "checked" : "") class="rounded bg-neutral-800 border-neutral-700" />
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-primary text-xs">Save Settings</button>
+    </form>
+</div>
